@@ -6,5 +6,14 @@ Draft docs:
 2. [[Instalação]]
 3. [[Problemas]]
 
+## REFERÊNCIAS
 
+Outros subsídios e discussões sobre a Grade IBGE e grades similares:
 
+* http://addressforall.org/_foundations/NovaGradeIBGE-poster-v2.pdf
+* https://dadosabertos.social/t/que-tal-o-uso-mais-amplo-da-nossa-grade-estatistica-oficial/317/2
+* https://gis.stackexchange.com/q/358382/7505
+* https://gis.stackexchange.com/q/360318/7505
+* https://wiki.openstreetmap.org/wiki/Brazil/Grade_Estat%C3%ADstica_Oficial
+* https://ppkrauss.github.io/Sfc4q/
+* https://en.wikipedia.org/wiki/Geocode#Hierarchical_grids
