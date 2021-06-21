@@ -17,3 +17,5 @@ Outros subsídios e discussões sobre a Grade IBGE e grades similares:
 * https://wiki.openstreetmap.org/wiki/Brazil/Grade_Estat%C3%ADstica_Oficial
 * https://ppkrauss.github.io/Sfc4q/
 * https://en.wikipedia.org/wiki/Geocode#Hierarchical_grids
+* https://www.openstreetmap.org.br/CRP/
+
