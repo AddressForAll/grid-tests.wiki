@@ -5,10 +5,10 @@ A maioria dos usuários "de recreio" evita baixar a Grade IBGE original pois ela
 A grade IBGE original ocupa muito espaço no banco de dados e na sua distribuição.
 Depois de eliminadas todas as redundâncias no banco de dados, a informação mínima resultou num conjunto bem mais compacto:
 
-* 194M  `grade_ibge1km_pop2010.csv` (~22 bytes/linha)
+* 194M  `grade_ibge1km_pop2010.csv` (~22 bytes/linha)<br/>Comparando com os ~5645M de shapefiles abertos temos 3.5% em CSV. 
 * 24M  `grade_ibge1km_pop2010.zip` (comparando com os ~850M dos zips originais são 24/850 = **2,8%**)
 
-Usar: 
+Ou seja, tanto zipado como aberto o consumo cai para ~3% do original. A criação do arquivo foi realizada pelo comando SQL: 
 ```sql
 copy (select gx,gy, pop, pop_fem_perc, is_urban::int as is_urban from  grade_ibge_1kmcenters)
 to '/tmp/grade_ibge1km_pop2010.csv' CSV HEADER;
