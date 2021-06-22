@@ -1,6 +1,6 @@
 
 
-## Encaixe dos centroids
+## Encaixe dos centroides
 
 Durante o desenvolvimento do script [step4](https://github.com/AddressForAll/grid-tests/blob/main/src/BR_IBGE/step4_buildNewIBGE.sql)
 tentamos mais de uma alternativa para a construção da geometria, para conferir o comportamento da progeção. A função ótima gera cada uma das coordenadas e garante o "encaixe perfeito".
