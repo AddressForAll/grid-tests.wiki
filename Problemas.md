@@ -1,4 +1,19 @@
 
+## Compactação
+A maioria dos usuários "de recreio" evita baixar a Grade IBGE original pois ela aparenta ser muito pesada, tanto para a visualização de dados como para a transferência e armazenamento. Resolver esse problema também faz parte da proposta deste git.
+
+A grade IBGE original ocupa muito espaço no banco de dados e na sua distribuição.
+Depois de eliminadas todas as redundâncias no banco de dados, a informação mínima resultou num conjunto bem mais compacto:
+
+* 194M  `grade_ibge1km_pop2010.csv` (~22 bytes/linha)
+* 24M  `grade_ibge1km_pop2010.zip`
+
+Usar: 
+```sql
+copy (select gx,gy, pop, pop_fem_perc, is_urban::int as is_urban from  grade_ibge_1kmcenters)
+to '/tmp/grade_ibge1km_pop2010.csv' CSV HEADER;
+-- COPY 8860553
+```
 
 ## Encaixe dos centroides
 
