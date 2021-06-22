@@ -35,16 +35,11 @@ CREATE FUNCTION ibge_grid_envelope( cx int, cy int, d int DEFAULT 500) RETURNS g
   SELECT ST_Envelope( ST_Transform(  ST_Buffer(ST_SetSRID(ST_MakePoint(cx,cy),952019),d),  4326 ) )
 $f$ LANGUAGE SQL IMMUTABLE;
 ```
-Mas algumas distorções ocorreram.  Para o raio de 500m o resultado foi
+Mas algumas distorções ocorreram.  ERRO: o envelope precisa ser produzido na projeção correta!
 
-![](https://github.com/AddressForAll/grid-tests/raw/main/assets/grid-IBGE-rebuild_byBuf500.png)
- 
-Foi necessario usar raio inferior, 495m, resultando em:
-
-![](https://github.com/AddressForAll/grid-tests/raw/main/assets/grid-IBGE-rebuild_byBuf495.png)
-
-![](https://github.com/AddressForAll/grid-tests/raw/main/assets/grid-IBGE-rebuild_byBuf495-zoomOut.png)
-
-E testando em outros quadrantes a distorção se mostrou sensível também à latitude (abaixo). **Conclusão**: a grade é sensível a arredondamentos e aproximações, sempre que possível tentar reproduzir com exatidão.
-
-
+```sql
+CREATE FUNCTION ibge_grid_envelope( cx int, cy int, d int DEFAULT 500) RETURNS geometry AS $f$
+  SELECT  ST_Transform(  ST_Envelope( ST_Buffer(ST_SetSRID(ST_MakePoint(cx,cy),952019),d) ),  4326 ) )
+$f$ LANGUAGE SQL IMMUTABLE;
+```
+PENDENTE: testar novamente com a função correta.
