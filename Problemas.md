@@ -6,7 +6,7 @@ A grade IBGE original ocupa muito espaço no banco de dados e na sua distribuiç
 Depois de eliminadas todas as redundâncias no banco de dados, a informação mínima resultou num conjunto bem mais compacto:
 
 * 194M  `grade_ibge1km_pop2010.csv` (~22 bytes/linha)
-* 24M  `grade_ibge1km_pop2010.zip`
+* 24M  `grade_ibge1km_pop2010.zip` (comparando com os ~850M dos zips originais são 24/850 = **2,8%**)
 
 Usar: 
 ```sql
