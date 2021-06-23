@@ -44,11 +44,16 @@ CREATE TABLE grade_ibge_quadcenters AS
 ;
 
 CREATE TABLE grade_ibge_quadrantes AS
-  SELECT ibge_prefix,
+  SELECT ibge_prefix, pop,
+         CASE WHEN ST_Area(geom)=250000000000 THEN true ELSE false END is_complete,
+         geom
+  FROM (
+     SELECT ibge_prefix,
          SUM(pop) as pop, 
          ST_simplify( ST_UNION(geom), 0.1) as geom
-  FROM grade_ibge_1kmcells
-  GROUP BY 1 order by 1
+     FROM grade_ibge_1kmcells
+     GROUP BY 1 order by 1
+  ) t
 ;
 
 SELECT volat_file_write(
