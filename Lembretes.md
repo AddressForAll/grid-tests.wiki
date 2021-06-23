@@ -5,6 +5,13 @@
 ## Quadrantes 
 
 ```sql
+DROP TABLE grade_ibge_quadrantes_full;
+CREATE TABLE grade_ibge_quadrantes_full AS
+ SELECT (4+j)::text || (5+i)::text as gid, 
+        ibge_grid_cell(5550000+500000*i,9600000+500000*j,500000/2)
+ FROM generate_series(-5, 4) t1(i), generate_series(-4, 5) t2(j)
+;
+-----
 CREATE TABLE grade_ibge_quadcenters AS 
   SELECT ibge_prefix,
          COUNT(*) n_cells1km,
