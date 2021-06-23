@@ -5,7 +5,6 @@
 ## Quadrantes 
 
 ```sql
-DROP TABLE grade_ibge_quadrantes_full;
 CREATE TABLE grade_ibge_quadrantes_full AS
  SELECT (4+j)::text || (5+i)::text as gid,
         5550000 + 500000*i AS cx, 
@@ -14,6 +13,15 @@ CREATE TABLE grade_ibge_quadrantes_full AS
  FROM generate_series(-5, 4) sx(i), generate_series(-4, 5) sy(j)
 ;
 -- a menor coordenada em '00' é (2800000,7350000) portanto este é o valor para normalizar e quantizar as células.
+
+CREATE TABLE grade_new_quadrantes_full AS
+ SELECT (4+j)::text || (5+i)::text as gid,
+        5550000 + 512000*i AS cx, 
+        9600000 + 512000*j AS cy,
+        ibge_grid_cell( 5550000 + 512000*i, 9600000 + 512000*j, 512000/2) AS geom 
+ FROM generate_series(-5, 4) sx(i), generate_series(-4, 5) sy(j)
+;
+-- a menor coordenada em '00' é ??
 
 -----
 CREATE TABLE grade_ibge_quadcenters AS 
