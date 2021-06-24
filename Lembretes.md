@@ -32,7 +32,7 @@ CREATE TABLE grade_new_quadrantes_full AS
  FROM (
     SELECT *,
            5550000 + 512000*i AS cx,   -- X do quadrante 25
-           8600000 + 512000*j AS cy,   -- Y do quadrante 25
+           8600000 + 512000*j AS cy    -- Y do quadrante 25
     FROM generate_series(-5, 4) sx(i), generate_series(-2, 6) sy(j)
 ) t
 ;
