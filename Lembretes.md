@@ -2,6 +2,11 @@
 
 ----
 
+## Redefinição dos quadrantes
+Cada uma das antigas células IBGE precisam agora indicar a qual novo-quadrante pertencem.
+
+...
+
 ## Quadrantes 
 
 ```sql
