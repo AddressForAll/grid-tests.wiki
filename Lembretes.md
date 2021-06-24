@@ -3,8 +3,47 @@
 ----
 
 ## Criar varredura de células de 1km
-Inicialmente para reproduzir a original, depois para unir 4 a 4 para ir construindo os níveis agregados.
+Os centroides ou mesmo células originais podem ter seu quadrante redefinido por verificação geométrica. Tendo em mãos uma boa amostra disso, podemos então testar a equação que faz o valor normalizado de cada coordenada _xy_ resultar no valor de índice _ij_ da nova "grade de quadrantes". Uma vez homologada, a função `grade_new_quadrante()`  será fundamental para a seleção de quadrantes.
+Uma array 
 
+```sql
+DROP  TABLE grade_new_cell1km_test1;
+CREATE TABLE grade_new_cell1km_test1 AS  -- amostragem de 0.01 a 5% conforme CPU gerar em ~1 minuto
+  SELECT grd_new.gid,
+         gx, gy,
+         grd_ibge.geom          
+  FROM (
+    SELECT lpad(ibge_prefix::text,2,'0') quad_ibge_orig, 
+          geom, gx, gy
+    FROM grade_ibge_1kmcells  TABLESAMPLE BERNOULLI(5)
+  ) grd_ibge
+  INNER JOIN grade_new_quadrantes_full grd_new
+    ON grd_new.geom && grd_ibge.geom AND ST_Contains(grd_new.geom, grd_ibge.geom) 
+;
+
+CREATE or replace FUNCTION grade_new_quadrante(p_x real, p_y real) RETURNS text AS $f$
+     SELECT  y::text||x::text
+     FROM (
+       SELECT floor( 23.299 * (p_y - 7320000.0::real)/11928000.0::real )::int as y,
+              floor( 15.341 * (p_x - 2734000.0::real)/7854000.0::real )::int as x
+     ) quantized
+$f$ language SQL IMMUTABLE;
+COMMENT ON FUNCTION strchar_interlace(text,text)
+ IS 'Normaliza coordenadas Albers e calcula ID do quadrante.'
+;
+
+-- TESTA A FUNCAO!
+SELECT hash=gid AS chk_equal, 
+       substring(hash,1,1)=substring(gid,1,1) as first_equal, 
+       COUNT(*) n
+FROM (
+  SELECT gid, ggeohash_ibge_test2(gx,gy) as hash
+  FROM grade_new_cell1km_test1
+) t
+GROUP BY 1,2
+ORDER BY 1,2
+;
+```
 
 ## Redefinição dos quadrantes
 Cada uma das antigas células IBGE precisam agora indicar a qual novo-quadrante pertencem.
