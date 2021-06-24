@@ -7,8 +7,8 @@
 ```sql
 CREATE TABLE grade_ibge_quadrantes_full AS
  SELECT (4+j)::text || (5+i)::text as gid,
-        5550000 + 500000*i AS cx, 
-        9600000 + 500000*j AS cy,
+        5550000 + 500000*i AS cx, -- X do quadrante 25
+        9600000 + 500000*j AS cy, -- Y do quadrante 25
         ibge_grid_cell( 5550000 + 500000*i, 9600000 + 500000*j, 500000/2) AS geom 
  FROM generate_series(-5, 4) sx(i), generate_series(-4, 5) sy(j)
 ;
@@ -20,8 +20,8 @@ CREATE TABLE grade_new_quadrantes_full AS
         ibge_grid_cell( cx, cy, 512000/2) AS geom
  FROM (
     SELECT *,
-           5550000 + 512000*i AS cx,  
-           8600000 + 512000*j AS cy,
+           5550000 + 512000*i AS cx,   -- X do quadrante 25
+           8600000 + 512000*j AS cy,   -- Y do quadrante 25
     FROM generate_series(-5, 4) sx(i), generate_series(-2, 6) sy(j)
 ) t
 ;
