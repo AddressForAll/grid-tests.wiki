@@ -2,10 +2,16 @@
 
 ----
 
+## Criar varredura de células de 1km
+Inicialmente para reproduzir a original, depois para unir 4 a 4 para ir construindo os níveis agregados.
+
+
 ## Redefinição dos quadrantes
 Cada uma das antigas células IBGE precisam agora indicar a qual novo-quadrante pertencem.
 
-...
+* Algoritmo ingênuo: varrer todos os pontos (cx,cy) de `grade_ibge_1kmcenters` e conferir a qual novo quadrante pertence.
+* Algoritmo ideal: a cada ponto obter diretamente pela fórmula de quantização o quadrante correspodente. 
+
 
 ## Quadrantes 
 
