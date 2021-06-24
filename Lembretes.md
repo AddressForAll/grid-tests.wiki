@@ -12,6 +12,7 @@ Cada uma das antigas células IBGE precisam agora indicar a qual novo-quadrante 
 * Algoritmo ingênuo: varrer todos os pontos (cx,cy) de `grade_ibge_1kmcenters` e conferir a qual novo quadrante pertence.
 * Algoritmo ideal: a cada ponto obter diretamente pela fórmula de quantização o quadrante correspodente. 
 
+Os quadrantes 00 e 89 nos fornecem as extremidades da grade:  x_min=2734000; x_max=7854000; y_min=7320000; y_max=11928000.
 
 ## Quadrantes 
 
