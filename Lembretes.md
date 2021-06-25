@@ -33,7 +33,7 @@ COMMENT ON FUNCTION strchar_interlace(text,text)
  IS 'Normaliza coordenadas Albers e calcula ID do quadrante.'
 ;
 
--- TESTA A FUNCAO!
+-- TESTA A FUNCAO:
 SELECT hash=gid AS chk_equal, 
        substring(hash,1,1)=substring(gid,1,1) as first_equal, 
        COUNT(*) n
@@ -49,6 +49,21 @@ ORDER BY 1,2
 ```
 A última consulta nos permite afirmar que ~90% das células de 1km permaneceram no mesmo quadrante.
 
+Organizando as células de 1km em conjuntos dos novos quadrantes:
+```sql
+CREATE TABLE grade_new_quadrantes AS
+  SELECT newprefix, pop,
+         CASE WHEN ST_Area(geom)=250000000000 THEN true ELSE false END is_complete,
+         geom
+  FROM (
+     SELECT OSMcodes_br.cover_id(gx,gy) newprefix,
+         SUM(pop) as pop, 
+         ST_simplify( ST_UNION(geom), 0.1) as geom
+     FROM grade_ibge_1kmcells
+     GROUP BY 1 order by 1
+  ) t
+;
+```
 
 ## Redefinição dos quadrantes
 Cada uma das antigas células IBGE precisam agora indicar a qual novo-quadrante pertencem.
