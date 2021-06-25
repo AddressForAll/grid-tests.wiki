@@ -3,6 +3,7 @@
 ----
 
 ## Criar varredura de células de 1km
+
 Os centroides ou mesmo células originais podem ter seu quadrante redefinido por verificação geométrica. Tendo em mãos uma boa amostra disso, podemos então testar a equação que faz o valor normalizado de cada coordenada _xy_ resultar no valor de índice _ij_ da nova "grade de quadrantes". Uma vez homologada, a função `grade_new_quadrante()`  será fundamental para a seleção de quadrantes.
 Uma array 
 
@@ -43,7 +44,11 @@ FROM (
 GROUP BY 1,2
 ORDER BY 1,2
 ;
+--- 
+-- select newprefix=ibge_prefix as is_equalprefix, 100*count(*)/8860553.0 n from grade_ibge_1kmcenters group by 1; -- 88.77%
 ```
+A última consulta nos permite afirmar que ~90% das células de 1km permaneceram no mesmo quadrante.
+
 
 ## Redefinição dos quadrantes
 Cada uma das antigas células IBGE precisam agora indicar a qual novo-quadrante pertencem.
