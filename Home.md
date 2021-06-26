@@ -19,6 +19,7 @@ Outros subsídios e discussões sobre a Grade IBGE e grades similares:
 * https://wiki.openstreetmap.org/wiki/Brazil/Grade_Estat%C3%ADstica_Oficial
 * https://gis.stackexchange.com/q/358382/7505
 * https://gis.stackexchange.com/q/360318/7505
+* https://mmcloughlin.com/posts/geohash-assembly
 
 
 
